@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+*.pyo
+.env
+data/
+bundled_cache/
+LINK_*.txt
+*.db
+*.xlsx
+*.apkg
+*.mp3
+*.wav
+*.log

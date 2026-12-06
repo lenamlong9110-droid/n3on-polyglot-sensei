@@ -1,0 +1,25 @@
+services:
+  - type: web
+    name: n3on-polyglot-sensei
+    runtime: python
+    plan: free
+    buildCommand: pip install --no-cache-dir -r requirements-cloud.txt
+    startCommand: python run_cloud.py
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.9
+      - key: N3ON_CLOUD_MODE
+        value: "1"
+      - key: N3ON_DATA_DIR
+        value: /tmp/n3on_data
+      - key: N3ON_CACHE_DIR
+        value: /tmp/n3on_cache
+      - key: N3ON_ACCESS_PIN
+        sync: false
+      - key: HF_TOKEN
+        sync: false
+      - key: HF_BACKUP_REPO
+        value: lenamlong9110/n3on-sensei-private-vault
+      - key: GROQ_API_KEY
+        sync: false
